@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>华纳文化 · 内容生成平台</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ═══ 顶部导航 ═══ -->
+    <header class="header">
+        <div class="header-inner">
+            <div class="logo">
+                <span class="logo-icon">华</span>
+                <span class="logo-text">华纳文化 · 内容生成平台</span>
+            </div>
+            <button class="btn-new" onclick="showNewProject()">+ 新建项目</button>
+        </div>
+    </header>
+
+    <!-- ═══ 步骤指示器 ═══ -->
+    <div class="steps-bar" id="stepsBar">
+        <div class="step" data-step="input">
+            <span class="step-num">1</span>
+            <span class="step-label">输入</span>
+        </div>
+        <div class="step-line"></div>
+        <div class="step" data-step="topic">
+            <span class="step-num">2</span>
+            <span class="step-label">选题</span>
+        </div>
+        <div class="step-line"></div>
+        <div class="step" data-step="copy">
+            <span class="step-num">3</span>
+            <span class="step-label">文案</span>
+        </div>
+        <div class="step-line"></div>
+        <div class="step" data-step="image">
+            <span class="step-num">4</span>
+            <span class="step-label">图片</span>
+        </div>
+        <div class="step-line"></div>
+        <div class="step" data-step="done">
+            <span class="step-num">5</span>
+            <span class="step-label">完成</span>
+        </div>
+    </div>
+
+    <!-- ═══ 主内容区 ═══ -->
+    <main class="main">
+
+        <!-- ── 加载中 ── -->
+        <div class="panel" id="panelLoading" style="display:none">
+            <div class="loading">
+                <div class="spinner"></div>
+                <p id="loadingText">AI 正在工作中...</p>
+            </div>
+        </div>
+
+        <!-- ── 步骤1：输入短文本 ── -->
+        <div class="panel" id="panelInput">
+            <h2>创建新内容项目</h2>
+            <p class="hint">输入活动信息，AI 将帮你生成选题、文案和配图</p>
+            <textarea id="inputText" rows="6"
+                placeholder="例如：谷雨时节，长安十二时辰街区举办雅集活动，包含茶道体验、古乐演奏、汉服打卡、非遗手作等"></textarea>
+            <button class="btn-primary" onclick="createProject()">开始生成选题 →</button>
+        </div>
+
+        <!-- ── 步骤2：选择选题 ── -->
+        <div class="panel" id="panelTopic" style="display:none">
+            <h2>AI 生成了 5 个选题</h2>
+            <p class="hint">请选择一个最合适的选题</p>
+            <div id="topicList" class="topic-list"></div>
+            <button class="btn-primary" id="btnSelectTopic" onclick="confirmSelectTopic()" disabled>
+                确认选择 →
+            </button>
+        </div>
+
+        <!-- ── 步骤3：审核文案 ── -->
+        <div class="panel" id="panelCopy" style="display:none">
+            <h2>文案审核</h2>
+            <p class="hint" id="copyVersionLabel">第 1 版</p>
+            <div class="copy-box" id="copyContent"></div>
+            <div class="action-row">
+                <button class="btn-secondary" onclick="reviewCopy(false)">✗ 不满意，重新生成</button>
+                <button class="btn-primary" onclick="reviewCopy(true)">✓ 通过，生成图片</button>
+            </div>
+        </div>
+
+        <!-- ── 步骤4：审核图片 ── -->
+        <div class="panel" id="panelImage" style="display:none">
+            <h2>图片审核</h2>
+            <p class="hint">AI 根据文案生成了以下配图</p>
+            <div id="imageList" class="image-grid"></div>
+            <div class="action-row">
+                <button class="btn-secondary" onclick="reviewImages(false)">✗ 不满意，重新生成</button>
+                <button class="btn-primary" onclick="reviewImages(true)">✓ 通过，完成导出</button>
+            </div>
+        </div>
+
+        <!-- ── 步骤5：完成导出 ── -->
+        <div class="panel" id="panelDone" style="display:none">
+            <h2>✅ 内容生成完成</h2>
+            <p class="hint">可直接复制文案到公众号、下载图片发小红书</p>
+
+            <div class="export-section">
+                <div class="export-block">
+                    <div class="export-header">
+                        <h3>公众号文案</h3>
+                        <button class="btn-copy" onclick="copyToClipboard()">复制文案</button>
+                    </div>
+                    <div class="copy-box" id="exportCopy"></div>
+                </div>
+
+                <div class="export-block">
+                    <h3>小红书配图</h3>
+                    <div id="exportImages" class="image-grid"></div>
+                </div>
+            </div>
+
+            <button class="btn-primary" onclick="showNewProject()">← 新建项目</button>
+        </div>
+
+        <!-- ── 项目列表（首页） ── -->
+        <div class="panel" id="panelHistory" style="display:none">
+            <h2>历史项目</h2>
+            <div id="historyList" class="history-list"></div>
+        </div>
+
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
